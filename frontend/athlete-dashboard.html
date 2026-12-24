@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Athlete Dashboard | AthleteIQ</title>
+  <meta name="description"
+    content="Your personal AI training dashboard — fatigue gauges, readiness, chatbot, and biometric logging." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">AthleteIQ</a>
+      <button id="logout-btn" class="btn btn-ghost" type="button">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+  </header>
+
+  <main class="container dashboard-wrap stack">
+    <section class="dashboard-head">
+      <div>
+        <h1>Athlete Dashboard</h1>
+        <p class="muted">Your readiness, fatigue gauges, AI analysis, and weekly trends</p>
+      </div>
+      <button id="refresh-btn" class="btn btn-primary" type="button">
+        <i class="fa-solid fa-arrows-rotate"></i> Refresh
+      </button>
+    </section>
+
+    <!-- Loading state -->
+    <section id="loading-card" class="card">
+      <div class="loading-pulse">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <span>Loading your analysis…</span>
+      </div>
+    </section>
+
+    <!-- Panel 1: Present Status (gauges) -->
+    <section id="status-card" class="card hidden"></section>
+
+    <!-- Panel 2: Analysis & Recommendation -->
+    <section id="analysis-card" class="card hidden"></section>
+
+    <!-- Panel 3: Weekly Trend -->
+    <section id="weekly-card" class="card hidden"></section>
+
+    <!-- Log Today's Data -->
+    <section class="card">
+      <h3 style="margin-top:0;">
+        <i class="fa-solid fa-clipboard-list" style="color:var(--primary);margin-right:8px;"></i>
+        Log Today's Biometrics
+      </h3>
+      <p class="muted" style="margin-top:0;font-size:.85rem;margin-bottom:24px;">Enter your current data to recalculate fatigue and
+        readiness in real-time.</p>
+      <form id="log-form">
+        <div class="form-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:20px;">
+          <label class="field">
+            <span>Sleep Hours</span>
+            <input id="f-sleep" type="number" min="0" max="12" step="0.5" placeholder="e.g. 7.5" required />
+          </label>
+          <label class="field">
+            <span>Avg Heart Rate (bpm)</span>
+            <input id="f-hr" type="number" min="40" max="220" placeholder="e.g. 95" required />
+          </label>
+          <label class="field">
+            <span>Resting Heart Rate</span>
+            <input id="f-rhr" type="number" min="40" max="120" placeholder="e.g. 65" />
+          </label>
+          <label class="field">
+            <span>Stress Level (1–10)</span>
+            <input id="f-stress" type="number" min="1" max="10" placeholder="e.g. 5" required />
+          </label>
+          <label class="field">
+            <span>Hydration (litres)</span>
+            <input id="f-hydration" type="number" min="0" max="6" step="0.1" placeholder="e.g. 2.5" required />
+          </label>
+          <label class="field">
+            <span>Daily Steps</span>
+            <input id="f-steps" type="number" min="0" max="50000" placeholder="e.g. 8000" />
+          </label>
+          <label class="field">
+            <span>Training Intensity</span>
+            <select id="f-intensity">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </label>
+        </div>
+        <div style="margin-top:24px;">
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-bolt"></i> Log &amp; Recalculate
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Panel 4: Chatbot -->
+    <section id="chatbot-card" class="card hidden">
+      <h3 style="margin-top:0;">
+        <i class="fa-solid fa-comment-dots" style="color:var(--primary);margin-right:8px;"></i>
+        AI Coach Chat
+      </h3>
+      <p class="muted" style="margin-top:0;font-size:.85rem;margin-bottom:16px;">Ask about your fatigue, recovery, nutrition, or training
+        plan.</p>
+      <div id="chat-feed" class="chat-feed"></div>
+      <div class="chat-input-row" style="margin-top:16px;display:flex;gap:10px;">
+        <input id="chat-input" type="text" placeholder="Ask your AI coach…" style="flex:1;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:12px;padding:12px 16px;color:white;" />
+        <button id="chat-send" class="btn btn-primary" type="button">Send</button>
+        <button id="chat-clear" class="btn btn-ghost" type="button">Clear</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/config.js"></script>
+  <script src="./assets/common.js"></script>
+  <script src="./js/athlete-dashboard.js"></script>
+</body>
+
+</html>

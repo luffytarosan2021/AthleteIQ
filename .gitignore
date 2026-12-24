@@ -1,0 +1,28 @@
+# Local credentials and environment configuration
+.env
+.env.*
+!.env.example
+
+# Python environments, bytecode, and test artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# JavaScript dependencies and build outputs
+node_modules/
+dist/
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
+
+# Generated LLM evaluation reports
+evaluations/results_*.json
+
+# Local dataset (download separately)
+health_fitness_dataset.csv

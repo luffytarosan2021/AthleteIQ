@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | AthleteIQ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+
+<body>
+  <div class="auth-shell">
+    <div class="card auth-card">
+      <a href="./index.html" class="brand" style="font-size: 1.5rem; margin-bottom: 24px; display: block;">AthleteIQ</a>
+      <h2 style="margin: 0 0 8px;">Create Account</h2>
+      <p class="muted" style="margin: 0 0 32px; font-size: 0.95rem;">Join the elite community of AI-optimized athletes.</p>
+
+      <form id="signup-form">
+        <label class="field">
+          <span>Full Name</span>
+          <input id="name" type="text" placeholder="John Doe" required />
+        </label>
+        <label class="field">
+          <span>Email Address</span>
+          <input id="email" type="email" placeholder="name@example.com" required />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="password" type="password" placeholder="••••••••" required />
+        </label>
+        <label class="field">
+          <span>Your Role</span>
+          <select id="role">
+            <option value="athlete">Athlete</option>
+            <option value="coach">Coach / Manager</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="submit" style="width: 100%; margin-top: 12px;">
+          Get Started <i class="fa-solid fa-user-plus"></i>
+        </button>
+      </form>
+
+      <p class="muted" style="text-align: center; margin-top: 24px; font-size: 0.9rem;">
+        Already have an account? <a href="./login.html" style="color: var(--primary); font-weight: 600;">Sign in</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="./assets/config.js"></script>
+  <script src="./assets/common.js"></script>
+  <script src="./js/signup.js"></script>
+</body>
+
+</html>

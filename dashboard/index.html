@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SportsMind — Coach Dashboard</title>
+<meta name="description" content="AI-powered coach dashboard for athlete fatigue management and training recommendations."/>
+<link rel="stylesheet" href="style.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- ── Top Bar ─────────────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-logo">🏋️</div>
+      <div class="topbar-title">Sports<span>Mind</span> Coach</div>
+    </div>
+    <div class="topbar-right">
+      <div class="status-dot"></div>
+      <div class="status-label" id="status-label">Connecting…</div>
+      <div class="status-label" id="athlete-date" style="margin-left:12px;color:#475569"></div>
+    </div>
+  </header>
+
+  <!-- ── Sidebar ────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-label">Athletes</div>
+
+    <div class="athlete-card active" id="card-1" onclick="selectAthlete(1)">
+      <div class="ac-top">
+        <div class="ac-avatar a1">A</div>
+        <div class="ac-info">
+          <div class="ac-name">Athlete Alpha</div>
+          <div class="ac-sport">Endurance • ID 1</div>
+        </div>
+      </div>
+      <div class="ac-badges" id="badges-1">
+        <span class="badge blue skeleton" style="width:60px;height:18px;">&nbsp;</span>
+      </div>
+    </div>
+
+    <div class="athlete-card" id="card-2" onclick="selectAthlete(2)">
+      <div class="ac-top">
+        <div class="ac-avatar a2">B</div>
+        <div class="ac-info">
+          <div class="ac-name">Athlete Beta</div>
+          <div class="ac-sport">Strength • ID 2</div>
+        </div>
+      </div>
+      <div class="ac-badges" id="badges-2">
+        <span class="badge blue skeleton" style="width:60px;height:18px;">&nbsp;</span>
+      </div>
+    </div>
+
+    <div class="athlete-card" id="card-3" onclick="selectAthlete(3)">
+      <div class="ac-top">
+        <div class="ac-avatar a3">C</div>
+        <div class="ac-info">
+          <div class="ac-name">Athlete Gamma</div>
+          <div class="ac-sport">Mixed • ID 3</div>
+        </div>
+      </div>
+      <div class="ac-badges" id="badges-3">
+        <span class="badge blue skeleton" style="width:60px;height:18px;">&nbsp;</span>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="control-group">
+      <label class="control-label" for="goal-select">Training Goal</label>
+      <select class="control-select" id="goal-select" onchange="refreshAnalysis()">
+        <option value="general_fitness">General Fitness</option>
+        <option value="lose_weight">Lose Weight</option>
+        <option value="build_endurance">Build Endurance</option>
+        <option value="build_strength">Build Strength</option>
+        <option value="competition_prep">Competition Prep</option>
+      </select>
+    </div>
+
+    <div class="control-group" style="margin-top:8px;">
+      <label class="control-label" for="risk-select">Risk Attitude</label>
+      <select class="control-select" id="risk-select" onchange="refreshAnalysis()">
+        <option value="risk_neutral">Risk Neutral</option>
+        <option value="risk_averse">Risk Averse</option>
+        <option value="risk_seeking">Risk Seeking</option>
+      </select>
+    </div>
+  </aside>
+
+  <!-- ── Main Content ───────────────────────────────────────── -->
+  <main class="main" id="main-content">
+
+    <!-- Hero Gauges -->
+    <section>
+      <div class="section-header">
+        <div class="section-title">Live Metrics</div>
+        <div class="trend-pills" id="trend-pills"></div>
+      </div>
+      <div class="hero-row">
+
+        <!-- Fatigue Gauge -->
+        <div class="card gauge-card" id="fatigue-card">
+          <div class="gauge-wrap">
+            <canvas id="fatigue-gauge"></canvas>
+            <div class="gauge-center">
+              <div class="gauge-value" id="fatigue-val">—</div>
+              <div class="gauge-max">/14</div>
+            </div>
+          </div>
+          <div class="gauge-label">Fatigue Score</div>
+          <div class="gauge-sublabel" id="fatigue-sub">Loading…</div>
+        </div>
+
+        <!-- Readiness Gauge -->
+        <div class="card gauge-card" id="readiness-card">
+          <div class="gauge-wrap">
+            <canvas id="readiness-gauge"></canvas>
+            <div class="gauge-center">
+              <div class="gauge-value" id="readiness-val">—</div>
+              <div class="gauge-max">/100</div>
+            </div>
+          </div>
+          <div class="gauge-label">Readiness</div>
+          <div class="gauge-sublabel" id="readiness-sub">Loading…</div>
+        </div>
+
+        <!-- Injury Risk Stat -->
+        <div class="card stat-card">
+          <div class="stat-icon">⚡</div>
+          <div>
+            <div class="stat-value" id="risk-val">—</div>
+            <div class="stat-name">Injury Risk</div>
+            <div class="stat-trend flat" id="risk-level">Loading…</div>
+          </div>
+        </div>
+
+        <!-- Heart Rate Stat -->
+        <div class="card stat-card">
+          <div class="stat-icon">💓</div>
+          <div>
+            <div class="stat-value" id="hr-val">—</div>
+            <div class="stat-name">Avg Heart Rate (bpm)</div>
+            <div class="stat-trend flat" id="hr-sub">Resting: — bpm</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Recommendations -->
+    <section>
+      <div class="section-header">
+        <div class="section-title">AI Training Recommendation</div>
+        <span class="badge purple" id="agent-badge">Agents Active</span>
+      </div>
+      <div class="rec-row">
+
+        <div class="card rec-main" style="position:relative">
+          <div id="rec-loader" class="loader-overlay"><div class="spinner"></div></div>
+          <div class="rec-pill">🤖 Agent Decision</div>
+          <div class="rec-decision" id="rec-decision">Loading…</div>
+          <div class="rec-reasoning" id="rec-reasoning">Running agent pipeline…</div>
+          <div id="safety-warnings"></div>
+          <ul class="nutrition-list" id="nutrition-list"></ul>
+        </div>
+
+        <div class="card">
+          <div style="margin-bottom:14px;font-size:13px;font-weight:600;color:var(--text-dim)">Agent Pipeline Breakdown</div>
+          <div class="agents-grid" id="agents-grid">
+            <div class="agent-chip"><div class="agent-chip-name">Reflex Agent</div><div class="agent-chip-val skeleton" style="height:20px;width:80px">&nbsp;</div></div>
+            <div class="agent-chip"><div class="agent-chip-name">Goal Agent</div><div class="agent-chip-val skeleton" style="height:20px;width:80px">&nbsp;</div></div>
+            <div class="agent-chip"><div class="agent-chip-name">Expected Utility</div><div class="agent-chip-val skeleton" style="height:20px;width:80px">&nbsp;</div></div>
+            <div class="agent-chip"><div class="agent-chip-name">Reward Score</div><div class="agent-chip-val skeleton" style="height:20px;width:80px">&nbsp;</div></div>
+          </div>
+          <div style="margin-top:14px">
+            <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Readiness Component Breakdown</div>
+            <div id="components-bars"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Weekly Report -->
+    <section>
+      <div class="section-header">
+        <div class="section-title">Weekly Report — Last 7 Sessions</div>
+        <div id="weekly-trends" class="trend-pills"></div>
+      </div>
+      <div class="weekly-grid">
+
+        <div class="card" style="position:relative">
+          <div id="weekly-loader" class="loader-overlay"><div class="spinner"></div></div>
+          <div style="font-size:13px;font-weight:600;color:var(--text-dim);margin-bottom:16px">Fatigue &amp; Readiness Trends</div>
+          <div class="chart-wrap"><canvas id="trend-chart"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:13px;font-weight:600;color:var(--text-dim);margin-bottom:16px">Activity Breakdown</div>
+          <div style="height:180px;display:flex;justify-content:center"><canvas id="activity-chart"></canvas></div>
+          <div class="weekly-stats" id="weekly-stats">
+            <div class="ws"><div class="ws-val skeleton" style="height:24px;width:60px">&nbsp;</div><div class="ws-name">Avg Fatigue</div></div>
+            <div class="ws"><div class="ws-val skeleton" style="height:24px;width:60px">&nbsp;</div><div class="ws-name">Avg Readiness</div></div>
+            <div class="ws"><div class="ws-val skeleton" style="height:24px;width:60px">&nbsp;</div><div class="ws-name">Total Calories</div></div>
+            <div class="ws"><div class="ws-val skeleton" style="height:24px;width:60px">&nbsp;</div><div class="ws-name">Total Steps</div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Daily Steps bar chart -->
+      <div class="card" style="margin-top:16px">
+        <div style="font-size:13px;font-weight:600;color:var(--text-dim);margin-bottom:16px">Daily Steps per Session</div>
+        <div class="chart-wrap"><canvas id="steps-chart"></canvas></div>
+      </div>
+    </section>
+
+  </main><!-- /main -->
+</div><!-- /app -->
+
+<!-- ── Chatbot ──────────────────────────────────────────────── -->
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div class="chat-hinfo">
+      <div class="chat-hname">AI Sports Coach</div>
+      <div class="chat-hsub" id="chat-athlete-label">Ask me anything…</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="msg bot">👋 Hi Coach! I'm your AI Sports Assistant powered by Groq LLaMA.\n\nAsk me about any athlete's fatigue, readiness, injury risk, or training plan. I have full context of the current athlete's data!</div>
+  </div>
+  <div class="chat-input-row">
+    <textarea class="chat-input" id="chat-input" rows="1" placeholder="Ask about fatigue, training, recovery…" onkeydown="chatKeydown(event)"></textarea>
+    <button class="chat-send" onclick="sendMessage()" aria-label="Send message">➤</button>
+  </div>
+</div>
+<button class="chat-fab" onclick="toggleChat()" id="chat-fab" aria-label="Open AI Chat">💬</button>
+
+<script src="app.js"></script>
+</body>
+</html>

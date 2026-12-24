@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coach Dashboard | AthleteIQ</title>
+  <meta name="description"
+    content="AI-powered coach dashboard — athlete fatigue, readiness, and training recommendations." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">AthleteIQ</a>
+      <button id="logout-btn" class="btn btn-ghost" type="button">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+  </header>
+
+  <main class="container dashboard-wrap stack">
+    <section class="dashboard-head">
+      <div>
+        <h1>Coach Dashboard</h1>
+        <p class="muted">Real-time team overview</p>
+      </div>
+      <button id="refresh-btn" class="btn btn-primary" type="button">
+        <i class="fa-solid fa-arrows-rotate"></i> Refresh Team
+      </button>
+    </section>
+
+    <!-- Team table -->
+    <section id="team-state" class="card">
+      <div class="loading-pulse">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <span>Connecting to AI backend…</span>
+      </div>
+    </section>
+
+    <section id="team-table-wrap" class="card hidden">
+      <h3 style="margin-top:0;">
+        <i class="fa-solid fa-users" style="color:var(--primary);margin-right:8px;"></i>
+        All Athletes
+      </h3>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Athlete</th>
+              <th>Readiness</th>
+              <th>Risk %</th>
+              <th>Fatigue</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="team-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Individual athlete detail (populated by JS) -->
+    <section id="athlete-detail" class="card hidden"></section>
+
+    <!-- Agent pipeline summary -->
+    <section id="agents-summary" class="card hidden"></section>
+
+    <!-- Weekly charts appended by JS as #weekly-section -->
+
+    <!-- AI Coach Chat -->
+    <section class="card">
+      <h3 style="margin-top:0;">
+        <i class="fa-solid fa-comment-dots" style="color:var(--primary);margin-right:8px;"></i>
+        AI Coach Chat
+      </h3>
+      <p class="muted" style="margin-top:0;font-size:.85rem;margin-bottom:16px;">Ask about athlete fatigue, injury risk,
+        readiness, or
+        training plan. Select an athlete first to give the AI context.</p>
+      <div id="chat-feed" class="chat-feed"></div>
+      <div class="chat-input-row" style="margin-top:16px;display:flex;gap:10px;">
+        <input id="chat-input" type="text" placeholder="Ask the AI coach…"
+          style="flex:1;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:12px;padding:12px 16px;color:white;" />
+        <button id="chat-send" class="btn btn-primary" type="button">Send</button>
+        <button id="chat-clear" class="btn btn-ghost" type="button">Clear</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/config.js"></script>
+  <script src="./assets/common.js"></script>
+  <script src="./js/coach-dashboard.js"></script>
+</body>
+
+</html>
